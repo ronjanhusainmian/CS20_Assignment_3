@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+
+<html>
+    <head>
+        <meta charset = "utf-8">
+        <title>Joe's Hotdog Stand</title>
+        <style type = "text/css">
+            html, body {
+                background-color: lightblue;
+            }
+            h1 {
+                text-align: center;
+                font-size: 75px;
+            }
+            .orderInfo {box-sizing: content-box; 
+            font-size: 20px; color: #7855E0; text-align: center; background-color: #BFD4E0;
+            padding: 5px; margin-top: 0; border-width: 10px; border-style: groove; 
+            border-color: rgb(232, 166, 166); width: 60%; margin: 12px auto;}
+
+            th, td {
+                padding: 10px;
+            }
+        </style>
+    </head>
+
+
+    <body>
+        <h1>Joe's Hotdog Stand</h1>
+        <div class="orderInfo">
+
+            <table>
+                <tr>
+                    <th>Item</th>
+                    <th>Quantity</th>
+                    <th>Total Price ($)</th>
+                </tr>
+
+                <tr>
+                    <td>Hotdog</td>
+                    <td id="hotdog_quantity"></td>
+                    <td id="hotdog_total_price"></td>
+                </tr>
+
+                <tr>
+                    <td>French Fries</td> 
+                    <td id="fries_quantity"></td>
+                    <td id="fries_total_price"></td>
+                
+                </tr>
+
+                <tr>
+                    <td>Soda</td>
+                    <td id="soda_quantity"></td>
+                    <td id="soda_total_price"></td>
+                </tr>
+
+                <tr>
+                    <th>Subtotal (before discount) ($): </th>
+                    <td id="subtotal"></td>
+                </tr>
+
+                <tr>
+                    <th>Discount (%): </th>
+                    <td id="discount_amount"></td>
+                </tr>
+
+                <tr>
+                    <th>Subtotal (after discount) ($): </th>
+                    <td id="subtotal_after_discount"></td>
+                </tr>
+
+                <tr>
+                    <th>Tax (%):</th>
+                    <td id="tax_amount"></td>
+                </tr>
+
+                <tr>
+                    <th>Final Total ($): </th>
+                    <td id="final_amount"></td>
+                </tr>
+
+            </table>
+        </div>
+
+
+        <script>
+            const hotdog = 4.99;
+            const frenchFry = 3.99;
+            const drink = 1.79;
+
+            let numDogs;
+            let numFries;
+            let numSoda;
+
+            numDogs = prompt("how many hotdogs do you want?");
+            numFries = prompt("how many fries do you want?");
+            numSoda = prompt("how many sodas do you want?");
+
+
+            function showMoney(floatNumber) {
+                if (floatNumber == 0) {
+                    return "0.00";
+                }
+                const x = Math.round(floatNumber * 100) / 100;
+                let numInString = "" + x;
+                const decPlace = numInString.indexOf(".");
+                if (decPlace === -1) {
+                    numInString + ".00";
+                }
+                if (numInString.length - decPlace === 2) {
+                    return numInString + "0";
+                }
+
+                return numInString;
+            }
+
+
+            let totalDogs = numDogs * hotdog;
+            let totalFries = numFries * frenchFry;
+            let totalSoda = numSoda * drink;
+
+            let subTotal = totalDogs + totalFries + totalSoda;
+            let discount = 0;
+            let afterDiscountSubtotal = subTotal;
+
+            if (subTotal >= 30) {
+                discount = 10;
+                afterDiscountSubtotal = subTotal - ((discount/100) * subTotal);
+            }
+
+            let tax = 6.25;
+            let finalAmount = afterDiscountSubtotal + (afterDiscountSubtotal * (tax/100)); 
+
+            
+
+            //outputs:
+            document.getElementById("hotdog_quantity").innerHTML = numDogs;
+            document.getElementById("fries_quantity").innerHTML = numFries;
+            document.getElementById("soda_quantity").innerHTML = numSoda;
+
+            document.getElementById("hotdog_total_price").innerHTML = showMoney(totalDogs);
+            document.getElementById("fries_total_price").innerHTML = showMoney(totalFries);
+            document.getElementById("soda_total_price").innerHTML = showMoney(totalSoda);
+
+            document.getElementById("subtotal").innerHTML = showMoney(subTotal);
+
+            document.getElementById("subtotal_after_discount").innerHTML = showMoney(afterDiscountSubtotal);
+            document.getElementById("discount_amount").innerHTML = showMoney(discount);
+
+            document.getElementById("tax_amount").innerHTML = showMoney(tax);
+            document.getElementById("final_amount").innerHTML = showMoney(finalAmount);
+
+        </script>
+    </body>
+
+</html>
